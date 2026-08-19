@@ -13,6 +13,7 @@ base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    mavenLocal()
     maven { url = 'https://maven.createmod.net' }
     maven { url = 'https://raw.githubusercontent.com/tom5454/maven/main' }
 }
@@ -29,7 +30,7 @@ runs {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
-    implementation "com.tom5454.createoreexcavation:createoreexcavation-1.21:${createoreexcavation_version}"
+    implementation "com.tom5454.createoreexcavation:CreateOreExcavation-1.21:${createoreexcavation_version}"
 }
 
 tasks.withType(ProcessResources).configureEach {
