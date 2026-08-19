@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.reasonix.coestress.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ExcavatingRecipeMixin",
+    "VeinRecipeMixin",
+    "OreDataMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
