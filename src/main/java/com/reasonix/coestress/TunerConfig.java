@@ -20,25 +20,32 @@ public final class TunerConfig {
     }
 
     public enum Density {
-        PERCENT_75(0.75f, false),
-        PERCENT_50(0.50f, false),
-        PERCENT_25(0.25f, false),
-        NO_EMPTY_CHUNKS(0.0f, true);
+        PERCENT_75(0.75f, false, false),
+        PERCENT_50(0.50f, false, false),
+        PERCENT_25(0.25f, false, false),
+        GUARANTEED_3X3(0.0f, true, false),
+        NO_EMPTY_CHUNKS(0.0f, true, true);
 
         private final float densityValue;
-        private final boolean noEmptyChunks;
+        private final boolean useFallback;
+        private final boolean everyChunk;
 
-        Density(float densityValue, boolean noEmptyChunks) {
+        Density(float densityValue, boolean useFallback, boolean everyChunk) {
             this.densityValue = densityValue;
-            this.noEmptyChunks = noEmptyChunks;
+            this.useFallback = useFallback;
+            this.everyChunk = everyChunk;
         }
 
         public float density() {
             return densityValue;
         }
 
-        public boolean noEmptyChunks() {
-            return noEmptyChunks;
+        public boolean useFallback() {
+            return useFallback;
+        }
+
+        public boolean everyChunk() {
+            return everyChunk;
         }
     }
 
@@ -57,7 +64,8 @@ public final class TunerConfig {
                         "PERCENT_75 = 空区块占原版的 75%",
                         "PERCENT_50 = 空区块占原版的 50%",
                         "PERCENT_25 = 空区块占原版的 25%",
-                        "NO_EMPTY_CHUNKS = 每个区块都有矿脉（自动为无矿脉区块分配最近矿脉）")
+                        "GUARANTEED_3X3 = 每 3x3 区块内必定有至少一个矿脉（随机分配，概率与原版一致）",
+                        "NO_EMPTY_CHUNKS = 每个区块都有矿脉（随机分配，概率与原版一致）")
                 .defineEnum("veinDensity", Density.PERCENT_25);
         SPEC = builder.build();
     }
