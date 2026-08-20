@@ -49,13 +49,16 @@ public final class TunerConfig {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         REDUCTION = builder
-                .comment("Percentage of the original Create Ore Excavation stress requirement.",
-                        "Allowed values: PERCENT_75, PERCENT_50, PERCENT_25")
-                .defineEnum("stressReduction", Reduction.PERCENT_75);
+                .comment("Create Ore Excavation 钻井应力占原版的百分比。",
+                        "可选值: PERCENT_75 (75%), PERCENT_50 (50%), PERCENT_25 (25%)")
+                .defineEnum("stressReduction", Reduction.PERCENT_25);
         DENSITY = builder
-                .comment("Vein placement scale. Smaller values make veins denser.",
-                        "NO_EMPTY_CHUNKS assigns the nearest available vein to chunks without a generated vein.")
-                .defineEnum("veinDensity", Density.PERCENT_75);
+                .comment("矿脉密度调节。数值越小，空区块占比越低，矿脉越密集。",
+                        "PERCENT_75 = 空区块占原版的 75%",
+                        "PERCENT_50 = 空区块占原版的 50%",
+                        "PERCENT_25 = 空区块占原版的 25%",
+                        "NO_EMPTY_CHUNKS = 每个区块都有矿脉（自动为无矿脉区块分配最近矿脉）")
+                .defineEnum("veinDensity", Density.PERCENT_25);
         SPEC = builder.build();
     }
 
