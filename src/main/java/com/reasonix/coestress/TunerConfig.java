@@ -23,18 +23,18 @@ public final class TunerConfig {
         PERCENT_75(0.75f, false),
         PERCENT_50(0.50f, false),
         PERCENT_25(0.25f, false),
-        NO_EMPTY_CHUNKS(1.0f, true);
+        NO_EMPTY_CHUNKS(0.0f, true);
 
-        private final float placementScale;
+        private final float densityValue;
         private final boolean noEmptyChunks;
 
-        Density(float placementScale, boolean noEmptyChunks) {
-            this.placementScale = placementScale;
+        Density(float densityValue, boolean noEmptyChunks) {
+            this.densityValue = densityValue;
             this.noEmptyChunks = noEmptyChunks;
         }
 
-        public float placementScale() {
-            return placementScale;
+        public float density() {
+            return densityValue;
         }
 
         public boolean noEmptyChunks() {
