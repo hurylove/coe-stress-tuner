@@ -23,7 +23,7 @@ public abstract class RandomSpreadStructurePlacementMixin {
         }
 
         double missRatio = (double) (spacing - separation) / spacing;
-        double k = Math.pow(missRatio, densityValue);
+        double k = Math.pow(missRatio, 1.0 / densityValue);
         int newSpacing = Math.max(separation + 2, (int) Math.round(separation / (1.0 - k)));
         spacing = newSpacing;
         separation = Math.min(spacing - 1, separation);
