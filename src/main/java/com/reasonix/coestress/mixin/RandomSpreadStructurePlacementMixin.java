@@ -17,12 +17,10 @@ public abstract class RandomSpreadStructurePlacementMixin {
     @Inject(method = "<init>", at = @At("RETURN"))
     private void coeStressTuner$scalePlacement(CallbackInfo ci) {
         TunerConfig.Density density = TunerConfig.DENSITY.get();
-        if (density.noEmptyChunks()) {
-            return;
-        }
+        float scale = density.noEmptyChunks() ? 0.25f : density.placementScale();
 
-        spacing = Math.max(1, Math.round(spacing * density.placementScale()));
+        spacing = Math.max(1, Math.round(spacing * scale));
         separation = Math.min(spacing - 1,
-                Math.max(0, Math.round(separation * density.placementScale())));
+                Math.max(0, Math.round(separation * scale)));
     }
 }
