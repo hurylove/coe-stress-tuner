@@ -26,7 +26,7 @@ public final class COEStressTuner {
 
     private static void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModFluids.STEAM_FLUID_BUCKET);
+            event.accept(ModFluids.STEAM_FLUID_BUCKET.get());
         }
     }
 }
