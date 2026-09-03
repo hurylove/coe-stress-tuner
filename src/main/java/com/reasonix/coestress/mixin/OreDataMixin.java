@@ -20,7 +20,7 @@ import java.util.List;
 public abstract class OreDataMixin {
     @Inject(method = "populate", at = @At("RETURN"))
     private void coeStressTuner$fillEmptyChunk(LevelChunk chunk, CallbackInfo ci) {
-        if (!TunerConfig.DENSITY.get().useFallback()) {
+        if (!TunerConfig.density().useFallback()) {
             return;
         }
 

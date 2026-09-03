@@ -70,6 +70,22 @@ public final class TunerConfig {
         SPEC = builder.build();
     }
 
+    /**
+     * Returns the configured vein density, or the built-in default if the config
+     * file has not been loaded yet (e.g. during early mod class initialization).
+     */
+    public static Density density() {
+        return SPEC.isLoaded() ? DENSITY.get() : DENSITY.getDefault();
+    }
+
+    /**
+     * Returns the configured stress reduction, or the built-in default if the
+     * config file has not been loaded yet.
+     */
+    public static Reduction reduction() {
+        return SPEC.isLoaded() ? REDUCTION.get() : REDUCTION.getDefault();
+    }
+
     private TunerConfig() {
     }
 }

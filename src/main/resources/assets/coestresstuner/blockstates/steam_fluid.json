@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "coestresstuner:block/steam_fluid"
+    }
+  }
+}

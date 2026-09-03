@@ -5,7 +5,9 @@
   "mixins": [
     "ExcavatingRecipeMixin",
     "RandomSpreadStructurePlacementMixin",
-    "OreDataMixin"
+    "OreDataMixin",
+    "RandomSpreadGeneratorMixin",
+    "BoilerFluidHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -12,7 +12,7 @@ public abstract class ExcavatingRecipeMixin {
     @Inject(method = "getStress", at = @At("RETURN"), cancellable = true)
     private void coeStressTuner$scaleStress(CallbackInfoReturnable<Integer> cir) {
         int original = cir.getReturnValue();
-        int percent = TunerConfig.REDUCTION.get().percent();
+        int percent = TunerConfig.reduction().percent();
         cir.setReturnValue(Math.max(1, Math.round(original * percent / 100.0f)));
     }
 }

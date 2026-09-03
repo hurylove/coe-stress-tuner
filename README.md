@@ -5,8 +5,21 @@ NeoForge 1.21.1 addon for [Create Ore Excavation](https://github.com/tom5454/Cre
 ## Features
 
 - Reduces Create Ore Excavation drilling stress to 75%, 50%, or 25% of the original value.
-- Adjusts ore-vein placement density to 75%, 50%, or 25% of the original `spacing` and `separation` values.
+- Densifies ore-vein placement through `PERCENT_75` / `PERCENT_50` / `PERCENT_25` modes.
+- Provides a `GUARANTEED_3X3` mode that guarantees at least one vein position per 3x3 chunk area.
 - Provides a `NO_EMPTY_CHUNKS` mode that assigns a vein to chunks where the original generator found none.
+- Restores vein locating in fallback density modes: `/coe locate` and the vein finder's long-range
+  scan search the actual chunk assignments instead of the collapsed placement grid
+  (fixes "cannot locate" results for every vein except coal/glowstone in those modes).
+
+### New Fluid: Stygian Spring (冥泉)
+
+A mysterious fluid drawn from the depths of the Nether. Unlike water, it does not evaporate
+in the Nether and can be fed into Create's boiler as a water substitute.
+
+- **Obtain**: Craft a bucket + water bucket + 2 blaze powder.
+- **Creative tab**: Tools & Utilities.
+- **Boiler compatible**: Injects into Create's boiler via mixin.
 
 ## Configuration
 
@@ -30,9 +43,19 @@ Vein density setting:
 veinDensity = "PERCENT_75"
 ```
 
-Valid values are `PERCENT_75`, `PERCENT_50`, `PERCENT_25`, and `NO_EMPTY_CHUNKS`.
+Valid values are `PERCENT_75`, `PERCENT_50`, `PERCENT_25`, `GUARANTEED_3X3`, and `NO_EMPTY_CHUNKS`.
 
-`NO_EMPTY_CHUNKS` is a forced fallback assignment mode. It does not alter the original vein placement recipes; it assigns a compatible vein to chunks that would otherwise have no vein.
+- `PERCENT_75` / `PERCENT_50` / `PERCENT_25`: densifies vein placement. Each vein's
+  `spacing` is rewritten as `separation / (1 - miss^(1/density))` where
+  `miss = (spacing - separation) / spacing` and `density` is 0.75, 0.5, or 0.25. With the
+  default COE recipes a chunk's chance of containing *any* vein rises from ~0.095% (vanilla
+  COE) to ~0.16% / ~0.34% / ~1.10% of chunks respectively (per-dimension, vanilla biomes).
+- `GUARANTEED_3X3`: clamps `spacing` to 3 so every 3x3 chunk cell contains a vein position.
+  Like `NO_EMPTY_CHUNKS`, it also assigns a compatible vein to chunks the original generator
+  left without one.
+- `NO_EMPTY_CHUNKS`: clamps `spacing` to 2 so one quarter of chunks are natural vein
+  positions, and assigns a compatible vein to the remaining chunks as a fallback. The
+  original vein placement recipes are not altered.
 
 ## Requirements
 
