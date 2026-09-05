@@ -20,8 +20,8 @@ import net.neoforged.neoforge.fluids.FluidType;
  */
 public class SteamCondensateFluidType extends FluidType {
 
-	/** 冥泉的深紫红色（RGB 0x8B1A3A），幽暗而有质感。 */
-	public static final int TINT_COLOR = 0xFF8B1A3A;
+	/** 冥泉的琥珀金色（RGB 0xD4A017），统一用于流体和桶物品。 */
+	public static final int TINT_COLOR = 0xFFD4A017;
 
 	public SteamCondensateFluidType() {
 		super(Properties.create()

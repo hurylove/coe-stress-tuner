@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/bucket",
-    "layer1": "coestresstuner:item/stygian_spring_bucket"
+    "layer0": "coestresstuner:item/stygian_spring_bucket"
   }
 }

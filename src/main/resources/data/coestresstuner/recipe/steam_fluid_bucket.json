@@ -4,7 +4,13 @@
     { "item": "minecraft:bucket" },
     { "item": "minecraft:water_bucket" },
     { "item": "minecraft:blaze_powder" },
-    { "item": "minecraft:blaze_powder" }
+    { "item": "minecraft:blaze_powder" },
+    { "item": "minecraft:blaze_powder" },
+    { "item": "minecraft:blaze_powder" },
+    { "item": "minecraft:glowstone_dust" },
+    { "item": "minecraft:glowstone_dust" },
+    { "item": "minecraft:glowstone_dust" },
+    { "item": "minecraft:glowstone_dust" }
   ],
   "result": {
     "id": "coestresstuner:steam_fluid_bucket",

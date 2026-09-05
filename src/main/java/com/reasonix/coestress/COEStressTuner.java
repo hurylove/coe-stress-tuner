@@ -3,10 +3,13 @@ package com.reasonix.coestress;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -36,5 +39,13 @@ public final class COEStressTuner {
         ModFluids.BLOCKS.register(modEventBus);
         ModFluids.ITEMS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
+
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            modEventBus.addListener(COEStressTuner::registerItemColors);
+        }
+    }
+
+    private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.getItemColors().register((stack, tint) -> tint == 0 ? 0xFFFFFFFF : 0x00FFFFFF, ModFluids.STEAM_FLUID_BUCKET.get());
     }
 }
