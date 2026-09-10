@@ -1,0 +1,28 @@
+org.gradle.jvmargs=-Xmx3G
+org.gradle.daemon=false
+
+minecraft_version=1.21.1
+minecraft_version_range=[1.21.1,1.22)
+neo_version=21.1.211
+neo_version_range=[21.1,)
+loader_version_range=[1,)
+mapping_channel=official
+mapping_version=1.21.1
+
+mod_id=coestresstuner
+mod_name=COE Stress Tuner
+mod_license=MIT License
+mod_version=1.1.0
+mod_group_id=com.reasonix.coestress
+mod_authors=Reasonix
+mod_description=Adjusts Create Ore Excavation drilling stress requirements.
+pack_format_number=18
+
+createoreexcavation_version=1.6.8
+
+systemProp.https.proxyHost=127.0.0.1
+systemProp.https.proxyPort=7897
+systemProp.http.proxyHost=127.0.0.1
+systemProp.http.proxyPort=7897
+systemProp.https.nonProxyHosts=piston-meta.mojang.com|libraries.minecraft.net|authserver.mojang.com|sessionserver.mojang.com|textures.minecraft.net
+systemProp.http.nonProxyHosts=piston-meta.mojang.com|libraries.minecraft.net|authserver.mojang.com|sessionserver.mojang.com|textures.minecraft.net

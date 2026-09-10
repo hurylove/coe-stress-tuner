@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 2.0,
+  "amountMultiplierMin": 1.0,
+  "biomeWhitelist": "minecraft:is_nether",
+  "finite": "never",
+  "icon": {
+    "count": 1,
+    "id": "coestresstuner:steam_fluid_bucket"
+  },
+  "name": "{\"translate\":\"block.coestresstuner.steam_fluid\"}",
+  "placement": {
+    "salt": 1234567890,
+    "separation": 8,
+    "spacing": 64
+  },
+  "priority": 0
+}

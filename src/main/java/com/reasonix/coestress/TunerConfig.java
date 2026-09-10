@@ -58,7 +58,7 @@ public final class TunerConfig {
         REDUCTION = builder
                 .comment("矿石开掘模组 (Create Ore Excavation) 钻井应力占模组默认值的百分比。",
                         "可选值: PERCENT_75 (75%), PERCENT_50 (50%), PERCENT_25 (25%)")
-                .defineEnum("stressReduction", Reduction.PERCENT_25);
+                .defineEnum("stressReduction", Reduction.PERCENT_75);
         DENSITY = builder
                 .comment("矿脉密度调节。数值越小，空区块占比越低，矿脉越密集。",
                         "PERCENT_75 = 空区块占矿石开掘模组默认值的 75%",
@@ -66,7 +66,7 @@ public final class TunerConfig {
                         "PERCENT_25 = 空区块占矿石开掘模组默认值的 25%",
                         "GUARANTEED_3X3 = 每 3x3 区块内必定有至少一个矿脉（随机分配，概率与矿石开掘模组默认值一致）",
                         "NO_EMPTY_CHUNKS = 每个区块都有矿脉（随机分配，概率与矿石开掘模组默认值一致）")
-                .defineEnum("veinDensity", Density.PERCENT_25);
+                .defineEnum("veinDensity", Density.PERCENT_75);
         SPEC = builder.build();
     }
 

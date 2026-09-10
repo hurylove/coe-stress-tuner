@@ -1,16 +1,30 @@
 {
   "type": "create:mixing",
   "ingredients": [
-    { "count": 4, "item": "minecraft:glowstone_dust" },
-    { "count": 4, "item": "minecraft:blaze_powder" }
+    {
+      "item": "minecraft:glowstone_dust",
+      "count": 4
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 4
+    }
   ],
   "fluidIngredients": [
-    { "fluid": "minecraft:water", "nbt": {}, "amount": 1000 }
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
   ],
   "results": [
-    { "id": "coestresstuner:steam_fluid_bucket", "count": 1 }
+    {
+      "fluid": "coestresstuner:steam_fluid",
+      "amount": 1000
+    }
   ],
   "required": [
-    { "id": "create:mechanical_mixer" }
+    {
+      "id": "create:mechanical_mixer"
+    }
   ]
 }
